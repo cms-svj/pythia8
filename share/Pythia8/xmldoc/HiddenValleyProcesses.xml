@@ -946,6 +946,18 @@ for all HV quarks. The default value has also been changed from 1 to
 0, to be in line with a HV sector of light quarks. 
 </pvec> 
  
+<p/>
+Patch to set the HV stop mass directly by the parameter below. A negative value,
+the default, keeps the standard one, so by default nothing changes.
+This parameter is behind the <code>HiddenValley:setabsigma = 2</code> gate,
+so for <code>setabsigma = 0</code> or <code>1</code> it is not used.
+
+<parm name="HiddenValley:stopMass" default="-1." min="-1.">
+replaces <ei>k</ei> times <code>StringFragmentation:stopMass</code>
+as the HV stop mass. Before 8.313 this was 1.5 times the
+<code>4900111</code> mass.
+</parm>
+
 <h3>Event information</h3> 
  
 For the <b>SU(N)</b> QCD-like scenarios, also the related HV colours 

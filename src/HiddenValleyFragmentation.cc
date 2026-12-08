@@ -217,6 +217,13 @@ void HVStringZ::init() {
   stopNF = parm("StringFragmentation:stopNewFlav");
   stopS  = parm("StringFragmentation:stopSmear");
 
+
+  // optionally set the stopMass directly, with negative values keeping the ones above.
+  if (setabsigma == 2) {
+    if (parm("HiddenValley:stopMass") >= 0.)
+      stopM  = parm("HiddenValley:stopMass");
+  }
+
 }
 
 //--------------------------------------------------------------------------
