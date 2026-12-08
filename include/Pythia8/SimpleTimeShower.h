@@ -108,7 +108,7 @@ public:
     pT2colCut(), pTchgQCut(), pT2chgQCut(), pTchgLCut(), pT2chgLCut(),
     pTweakCut(), pT2weakCut(), mMaxGamma(), m2MaxGamma(), mZ(),
     gammaZ(), thetaWRat(), mW(), gammaW(), CFHV(), alphaHVfix(),
-    alphaHVref(), LambdaHV(), pThvCut(), pT2hvCut(), mHV(),
+    alphaHVref(), LambdaHV(), pThvCut(), pT2hvCut(), pThvVeto(), mHV(),
     pTmaxFudgeMPI(), weakEnhancement(), vetoWeakDeltaR2(), twoHard(),
     dopTlimit1(), dopTlimit2(), dopTdamp(), pT2damp(), kRad(), kEmt(),
     pdfScale2(), doTrialNow(), canEnhanceEmission(),
@@ -244,7 +244,7 @@ private:
          pTcolCutMin, pTcolCut, pT2colCut, pTchgQCut, pT2chgQCut,
          pTchgLCut, pT2chgLCut, pTweakCut, pT2weakCut, mMaxGamma, m2MaxGamma,
          mZ, gammaZ, thetaWRat, mW, gammaW, CFHV,
-         alphaHVfix, alphaHVref, LambdaHV, pThvCut, pT2hvCut, mHV,
+         alphaHVfix, alphaHVref, LambdaHV, pThvCut, pT2hvCut, pThvVeto, mHV,
          pTmaxFudgeMPI, weakEnhancement, vetoWeakDeltaR2;
 
   // alphaStrong, alphaEM and alpha_HV calculations.

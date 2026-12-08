@@ -638,6 +638,15 @@ lowest allowed <ei>pT</ei> of emission. Should be greater than
 or equal to 1.1 times <ei>Lambda</ei>, or it will be reset 
 automatically. 
 </parm> 
+
+<parm name="HiddenValley:pTminFSRCutoff" default="-1." min="-1.">
+cutoff for the veto on <ei>g_v</ei> emissions whose <ei>pT</ei> has been
+reduced below it by mass effects. Only used for
+<code>HiddenValley:setabsigma = 2</code>; a negative value, or any other
+<code>setabsigma</code>, means the same as <code>HiddenValley:pTminFSR</code>
+(after any automatic reset), which is the default behaviour. Up to version 8.313 the QCD cutoff
+<code>TimeShower:pTmin</code> (after any automatic reset) was used instead.
+</parm>
  
 <h3>Hadronization</h3> 
  
@@ -968,9 +977,53 @@ Local rescaled parameters are also defined from the constants
 <code>StringRegion::MJOIN</code>, 
 <code>StringEnd::TINY</code>, 
 <code>StringEnd::PT2SAME</code>, and 
-<code>StringFragmentation::CLOSEDM2MAX</code>. 
- 
-<h3>Event information</h3> 
+<code>StringFragmentation::CLOSEDM2MAX</code>.
+
+<p/>
+With <code>HiddenValley:setabsigma = 2</code> the rescaled values
+can instead be set directly by the parameters below. A negative value,
+the default, keeps the rescaled value, so by default nothing changes.
+For <code>setabsigma = 0</code> or <code>1</code> they are not used.
+
+<parm name="HiddenValley:stopMass" default="-1." min="-1.">
+replaces <ei>k</ei> times <code>StringFragmentation:stopMass</code>
+as the HV stop mass. Before 8.313 this was 1.5 times the
+<code>4900111</code> mass.
+</parm>
+
+<parm name="HiddenValley:mJoin" default="-1." min="-1.">
+replaces <ei>k</ei> times <code>FragmentationSystems:mJoin</code>,
+in both the HV colour configuration and HV string fragmentation.
+Before 8.315 this was not rescaled.
+</parm>
+
+<parm name="HiddenValley:mJoinJunction" default="-1." min="-1.">
+replaces <ei>k</ei> times <code>FragmentationSystems:mJoinJunction</code>.
+Before 8.315 this was not rescaled.
+</parm>
+
+<parm name="HiddenValley:mStringMin" default="-1." min="-1.">
+replaces <ei>k</ei> times <code>HadronLevel:mStringMin</code>
+in the HV colour configuration. Before 8.315 this was not rescaled.
+</parm>
+
+<parm name="HiddenValley:constituentMass" default="-1." min="-1.">
+replaces <ei>k</ei> times <code>ColConfig::CONSTITUENTMASS</code>
+(0.325 GeV). Before 8.315 this was not rescaled.
+</parm>
+
+<parm name="HiddenValley:closedM2max" default="-1." min="-1.">
+replaces <ei>k^2</ei> times <code>StringFragmentation::CLOSEDM2MAX</code>
+(25 GeV^2). Before 8.315 this was not rescaled.
+</parm>
+
+<parm name="HiddenValley:kTolerance" default="-1." min="-1.">
+replaces <ei>k</ei> in the rescaling of <code>StringRegion::MJOIN</code>,
+<code>StringEnd::TINY</code> and <code>StringEnd::PT2SAME</code>.
+Before 8.315 these were not rescaled, i.e. 1.
+</parm>
+
+<h3>Event information</h3>
  
 For the <b>SU(N)</b> QCD-like scenarios, also the related HV colours 
 are bookkept. The normal colour tag locations cannot be reused, 

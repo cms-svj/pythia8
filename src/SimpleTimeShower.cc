@@ -285,6 +285,13 @@ void SimpleTimeShower::init( BeamParticle* beamAPtrIn,
   }
   pT2hvCut           = pThvCut * pThvCut;
 
+  // Cutoff for the g_v mass-effect veto: same as pThvCut, unless
+  // setabsigma = 2 and pTminFSRCutoff >= 0.
+  pThvVeto           = pThvCut;
+  if (mode("HiddenValley:setabsigma") == 2
+    && parm("HiddenValley:pTminFSRCutoff") >= 0.)
+    pThvVeto         = parm("HiddenValley:pTminFSRCutoff");
+
   // Possibility of two predetermined hard emissions in event.
   doSecondHard      = flag("SecondHard:generate");
   twoHard            = doSecondHard;
@@ -4024,7 +4031,7 @@ bool SimpleTimeShower::branch( Event& event, bool isInterleaved) {
 
   // Reject g/gv emission where mass effects have reduced pT below cutoff.
   if (idEmt == 21 && pTorig < pTcolCut) return false;
-  if (idEmt == 4900021 && pTorig < pThvCut) return false;
+  if (idEmt == 4900021 && pTorig < pThvVeto) return false;
 
   // Find rest frame and angles of original dipole.
   RotBstMatrix M;

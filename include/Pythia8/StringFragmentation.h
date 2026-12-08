@@ -138,6 +138,11 @@ public:
   // Set the vector mass ratio.
   void setMVecRatio(double mVecRatioIn) {mVecRatio = mVecRatioIn;}
 
+  // Override rescaled mass parameters after init, if >= 0.
+  void setMassScales(double mJoinIn, double closedM2maxIn) {
+    if (mJoinIn >= 0.) mJoin = mJoinIn;
+    if (closedM2maxIn >= 0.) closedM2max = closedM2maxIn;}
+
 private:
 
   // Constants: could only be changed in the code itself.
