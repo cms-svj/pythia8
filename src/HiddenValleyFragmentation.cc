@@ -214,6 +214,12 @@ bool HVStringZ::init() {
   stopNF = parm("StringFragmentation:stopNewFlav");
   stopS  = parm("StringFragmentation:stopSmear");
 
+  // optionally set the stopMass directly, with negative values keeping the ones above.
+  if (setabsigma == 2) {
+    if (parm("HiddenValley:stopMass") >= 0.)
+      stopM  = parm("HiddenValley:stopMass");
+  }
+
   // Initialization succeeded.
   return true;
 }
@@ -303,6 +309,19 @@ bool HiddenValleyFragmentation::init(
   hvMinistringFrag.setMVecRatio(mVecRatio);
   hvStringFrag.init(&hvFlavSel, &hvPTSel, &hvZSel);
   hvMinistringFrag.init(&hvFlavSel, &hvPTSel, &hvZSel);
+
+  // Optionally set the rescaled QCD mass parameters directly,
+  // with negative values keeping the k-rescaled ones. kTolerance replaces k
+  // in the StringRegion::MJOIN, StringEnd::TINY and StringEnd::PT2SAME
+  // rescaling, so is set after hvStringFrag.init() has used k for the rest.
+  if (setabsigma == 2) {
+    hvColConfig.setMassScales( parm("HiddenValley:mJoin"),
+      parm("HiddenValley:mJoinJunction"), parm("HiddenValley:mStringMin"),
+      parm("HiddenValley:constituentMass"));
+    hvStringFrag.setMassScales( parm("HiddenValley:mJoin"));
+    if (parm("HiddenValley:kTolerance") >= 0.)
+      hvStringFrag.setMVecRatio(parm("HiddenValley:kTolerance"));
+  }
 
   // Done.
   return true;

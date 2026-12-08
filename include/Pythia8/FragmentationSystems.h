@@ -69,6 +69,14 @@ public:
   // Initialize and save pointers.
   void init(Info* infoPtrIn, StringFlav* flavSelPtrIn, double mVecRatio = 1.);
 
+  // Override rescaled mass parameters after init, if >= 0.
+  void setMassScales(double mJoinIn, double mJoinJunctionIn,
+    double mStringMinIn, double constituentMIn) {
+    if (mJoinIn >= 0.) mJoin = mJoinIn;
+    if (mJoinJunctionIn >= 0.) mJoinJunction = mJoinJunctionIn;
+    if (mStringMinIn >= 0.) mStringMin = mStringMinIn;
+    if (constituentMIn >= 0.) constituentM = constituentMIn;}
+
   // Number of colour singlets.
   int size() const {return singlets.size();}
 
